@@ -2,11 +2,20 @@
 
 `Application Security Analyst` · `Aspiring Application Security Engineer` · `Independent Security Researcher`
 
-I work in application security day-to-day and spend my own time finding and reporting real vulnerabilities in open source software, building DevSecOps tooling, and leveling up toward an AppSec Engineer role. Six of my findings have been assigned CVEs. I write up the technical details on my [blog](https://builtbybrayden.github.io).
+I work in application security day-to-day and spend my own time finding and reporting real vulnerabilities in open source software, building DevSecOps tooling, and leveling up toward an AppSec Engineer role. Nine of my findings have been assigned CVEs. I write up the technical details on my [blog](https://builtbybrayden.github.io).
 
 ---
 
 ## 🔍 Independent Security Research
+
+- **CVE-2026-138434** — PrivateGPT: API authentication disabled by default. The shipped config turns auth off, which swaps the real check for a stub that approves every request, and the launcher binds to all interfaces, so anyone who can reach the port can list, read, poison or delete the private document collection. CVSS 7.3 (High).
+  - 📝 [Write-up](https://builtbybrayden.github.io/blog/privategpt-062-unauthenticated-by-default/#pgpt-004-authentication-is-off-and-the-server-is-listening) · [Advisory (VDB-445258)](https://vuldb.com/vuln/445258)
+
+- **CVE-2026-138433** — PrivateGPT: unbounded result count on chunk search. The `limit` and `prev_next_chunks` parameters on `/v1/chunks` have no upper bound, so a single request can ask for billions of results and force an arbitrarily expensive vector search. CVSS 5.3 (Medium).
+  - 📝 [Write-up](https://builtbybrayden.github.io/blog/privategpt-062-unauthenticated-by-default/#pgpt-002-ask-for-two-billion-results) · [Advisory (VDB-445257)](https://vuldb.com/vuln/445257)
+
+- **CVE-2026-138432** — PrivateGPT: no size limit on document ingest. The ingest endpoints read the entire upload into memory, write it to disk and run it through the embedding pipeline without ever checking its size, so memory, disk and compute grow with whatever the client sends. CVSS 5.3 (Medium).
+  - 📝 [Write-up](https://builtbybrayden.github.io/blog/privategpt-062-unauthenticated-by-default/#pgpt-001-no-limit-on-how-much-you-can-upload) · [Advisory (VDB-445256)](https://vuldb.com/vuln/445256)
 
 - **CVE-2026-116201** — Snipe-IT: SAML single sign-on assertion replay. A non-atomic nonce check with no database uniqueness constraint let one captured SAML assertion be replayed into multiple concurrent sessions, so revoking one session left the others alive. Moderate.
   - 📝 [Write-up](https://builtbybrayden.github.io/blog/snipeit-saml-assertion-replay/) · [Advisory (GHSA-w49g-f2jc-qxhg)](https://github.com/grokability/snipe-it/security/advisories/GHSA-w49g-f2jc-qxhg)
@@ -26,7 +35,7 @@ I work in application security day-to-day and spend my own time finding and repo
 - **CVE-2026-55516** — Snipe-IT: cross-tenant data exposure in multi-company mode. A missing ownership check on maintenance records let a user in one company attach or re-point records onto another company's equipment. CVSS 7.7 (High).
   - 📝 [Write-up](https://builtbybrayden.github.io/blog/snipeit-maintenance-cross-tenant/) · [Advisory (GHSA-575r-357h-fhch)](https://github.com/grokability/snipe-it/security/advisories/GHSA-575r-357h-fhch)
 
-All found and reproduced in an isolated lab, reported through coordinated disclosure, and fixed by the maintainer.
+All found and reproduced in an isolated lab and reported through coordinated disclosure. The Snipe-IT findings were fixed by the maintainer; the PrivateGPT findings were published after the vendor did not respond within the 90-day disclosure window.
 
 ---
 
