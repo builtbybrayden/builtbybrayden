@@ -1,6 +1,6 @@
 # Hi, I'm Brayden 👋
 
-`Application Security @ American Express` · `Independent Security Researcher` · `Speaker` · `Atlanta → London`
+`Application Security @ American Express` · `Independent Security Researcher` · `Speaker`
 
 I work on the Application Security Team at American Express. In my own time I find and report vulnerabilities in open-source software through coordinated disclosure, and I teach others how I do it. Nine CVEs credit me as reporter, two of them shared with researchers who found the same issue independently. I write up the technical details on my [blog](https://builtbybrayden.github.io).
 
@@ -101,9 +101,9 @@ I work on the Application Security Team at American Express. In my own time I fi
 
 ## 🎯 What's next
 
-- 🇬🇧 Moving to London and pursuing application security and detection engineering roles, especially on teams that own customer-facing applications in financial services and other regulated sectors
+- 🛡️ Growing in application security and detection engineering, especially for customer-facing applications in financial services and other regulated sectors
 - 🔍 Continuing independent vulnerability research and coordinated disclosure
-- 🎤 Joining OWASP London chapter meetings and preparing a BSides London proposal: a walkthrough of a public vulnerability assessment, with a checklist attendees can take back to their teams
+- 🎤 Speaking at more community events, including a walkthrough of a public vulnerability assessment with a checklist attendees can take back to their teams
 - 📚 Studying for OSCP and CISSP
 
 ---
